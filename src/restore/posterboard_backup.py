@@ -123,8 +123,8 @@ async def targeted_posterboard_database_backup(udid: str, update_label=lambda x:
                 if not is_supported_by_fork(service_provider.all_values.get("ProductVersion", "0.0")):
                     raise NuggetException(
                         "This version of iOS is not supported by this fork.\n\n"
-                        "GoldenNugget only supports iOS 26.2 and newer. "
-                        "Please use the original Nugget for iOS 26.1 and earlier.")
+                        "GoldenNugget only supports iOS 26.1 and newer. "
+                        "Please use the original Nugget for iOS 26.0 and earlier.")
                 async with ProtectiveBackupService(service_provider, include_posterboard=True) as backup_client:
                     await _require_readable_backup(backup_client)
                     def _pb_only(backup_file):
@@ -237,8 +237,8 @@ async def pull_posterboard_container(udid: str, out_dir: str,
                 if not is_supported_by_fork(service_provider.all_values.get("ProductVersion", "0.0")):
                     raise NuggetException(
                         "This version of iOS is not supported by this fork.\n\n"
-                        "GoldenNugget only supports iOS 26.2 and newer. "
-                        "Please use the original Nugget for iOS 26.1 and earlier.")
+                        "GoldenNugget only supports iOS 26.1 and newer. "
+                        "Please use the original Nugget for iOS 26.0 and earlier.")
                 async with ProtectiveBackupService(service_provider, include_posterboard=True) as backup_client:
                     await _require_readable_backup(backup_client)
                     def _pb_only(backup_file):

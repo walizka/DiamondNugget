@@ -106,7 +106,7 @@ class AboutProgramDialog(QDialog):
         layout.addWidget(separator)
         
         # Description
-        desc = QLabel(self.tr("Customize your iOS device with animated wallpapers, system tweaks, and more. Built for iOS 26.2+."))
+        desc = QLabel(self.tr("Customize your iOS device with animated wallpapers, system tweaks, and more. Built for iOS 26.1+."))
         desc.setWordWrap(True)
         desc.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self._style(desc, "about_description")

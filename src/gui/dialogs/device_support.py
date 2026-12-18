@@ -32,7 +32,7 @@ def support_report(manager):
     supported = manager.get_current_device_is_supported_by_fork()
     lines = [tr("Device: {0} · iOS {1}").format(model, version)]
     if not supported:
-        lines.append(tr("Applying tweaks requires iOS 26.2 or newer."))
+        lines.append(tr("Applying tweaks requires iOS 26.1 or newer."))
     else:
         lines.append(tr("This iOS version is supported by GoldenNugget."))
     lines.append(tr("Availability below follows the app's compatibility rules; it is not a test of effects on the device."))
@@ -60,7 +60,7 @@ def support_report(manager):
             blocked.append(f"{label}: {reason}")
             groups["blocked"].append((tr(spec.section.value), title, reason))
         elif not supported:
-            reason = tr('Requires iOS 26.2 or newer')
+            reason = tr('Requires iOS 26.1 or newer')
             unavailable.append(f"{label}: {reason}")
             groups["unavailable"].append((tr(spec.section.value), title, reason))
         elif reasons:
@@ -91,7 +91,7 @@ def support_report(manager):
         elif rule:
             state = rule.get("reason") or tr("Blocked by safety rules")
         elif not supported:
-            state = tr("Requires iOS 26.2 or newer")
+            state = tr("Requires iOS 26.1 or newer")
         elif title == "Passcode Theme":
             state = current_passcode_theme_reason(manager) or tr(
                 "No additional restrictions listed; setup requirements are shown on the page")
@@ -164,7 +164,7 @@ class DeviceSupportDialog(QDialog):
         if report["supported"]:
             explanation = self._tr("Your iOS version is supported. Some tweaks may still depend on your device or iOS version.")
         else:
-            explanation = self._tr("Applying tweaks requires iOS 26.2 or newer. This device cannot apply tweaks with GoldenNugget.")
+            explanation = self._tr("Applying tweaks requires iOS 26.1 or newer. This device cannot apply tweaks with GoldenNugget.")
         device_layout.addWidget(self._label(explanation, "compatBody"))
         body.addWidget(device)
 

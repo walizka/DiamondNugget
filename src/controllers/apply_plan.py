@@ -22,7 +22,7 @@ def build_apply_plan(manager):
     hidden = safety.hidden_tweak_names(**context)
     issues, writers = [], []
     if not manager.get_current_device_is_supported_by_fork():
-        issues.append(dict(code='unsupported_ios', message='Applying requires iOS 26.2 or newer.'))
+        issues.append(dict(code='unsupported_ios', message='Applying requires iOS 26.1 or newer.'))
     if not model:
         issues.append(dict(code='unknown_model', message='Device model is unknown; model compatibility cannot be verified.'))
     kill = safety.kill_rule(**context)

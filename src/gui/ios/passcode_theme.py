@@ -488,7 +488,7 @@ class IOSPasscodeThemePage(QWidget):
         if not dm.data_singleton.device_available:
             self._device_lbl.setText(QCoreApplication.translate("Nugget", 
                 "Device present, but it is not supported for AirLift (needs an "
-                "iPhone on iOS 26.2+)."))
+                "iPhone on iOS 26.1+)."))
             self._device_lbl.setStyleSheet(f"color: {c.error}; font-size: 13px; background-color: transparent;")
 
     def start_write(self):
@@ -512,7 +512,7 @@ class IOSPasscodeThemePage(QWidget):
         if not self.window.device_manager.data_singleton.device_available:
             self._show_status(
                 QCoreApplication.translate("Nugget", "This device is not supported for AirLift (needs an "
-                    "iPhone on iOS 26.2+)."),
+                    "iPhone on iOS 26.1+)."),
                 "error")
             return
 

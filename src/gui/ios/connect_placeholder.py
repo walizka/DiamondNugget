@@ -40,7 +40,7 @@ class ConnectDevicePlaceholder(QWidget):
 
         self._message = QLabel(
             QCoreApplication.translate(
-                "Nugget", "Connect an Apple device with iOS 26.2+"), self)
+                "Nugget", "Connect an Apple device with iOS 26.1+"), self)
         self._message.setAlignment(Qt.AlignCenter)
         self._message.setWordWrap(True)
         layout.addWidget(self._message)

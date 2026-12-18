@@ -414,7 +414,7 @@ class DeviceManager:
         else:
             self.data_singleton.current_device = self.devices[index]
             if not is_supported_by_fork(self.devices[index].version):
-                # hard-block old versions (< 26.2): the device is listed so the
+                # hard-block old versions (< 26.1): the device is listed so the
                 # user sees it, but every action is refused.
                 self.data_singleton.device_available = False
             else:
@@ -533,8 +533,8 @@ class DeviceManager:
         if not self.get_current_device_is_supported_by_fork():
             raise NuggetException(QCoreApplication.tr(
                 "This version of iOS is not supported by this fork.\n\n"
-                "GoldenNugget only supports iOS 26.2 and newer. "
-                "Please use the original Nugget for iOS 26.1 and earlier."))
+                "GoldenNugget only supports iOS 26.1 and newer. "
+                "Please use the original Nugget for iOS 26.0 and earlier."))
 
     async def start_restore(self, files_to_restore: list[FileToRestore], update_label=lambda x: None, backup_password: str = "", prepared_backup_root: str = None, skip_protective_backup: bool = False, include_keychain: bool = False, prompt_choice=None, supervised: bool = False, organization_name: str = ""):
         # hard-block any restore on an unsupported (old) iOS version
@@ -853,7 +853,7 @@ class DeviceManager:
             self._protective_backup_skipped = False
             self._known_backup_encryption = None  # re-established by Phase 0
 
-            # iOS 26.2+ (iOS 27 era) uses the heavy three-phase protective restore
+            # iOS 26.1+ (iOS 27 era) uses the heavy three-phase protective restore
             pb.tendies = original_tendies[:MAX_TENDIES_PER_RESTORE]
 
             needs_posterboard = not (
