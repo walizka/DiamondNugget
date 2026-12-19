@@ -198,6 +198,17 @@ class IOSApplyPage(QWidget):
         self.apply_btn.setEnabled(not busy and connected)
         self.remove_btn.setEnabled(not busy and connected)
 
+    def update_connection_state(self):
+        """Re-evaluate the Apply/Remove button enabled state from the current
+        device connection without touching the busy flag or progress UI.
+        Called by the main window after a device reconnects so the buttons
+        become clickable again once the phone is back."""
+        if self._busy:
+            return
+        connected = bool(self.window.device_manager.get_current_device_udid())
+        self.apply_btn.setEnabled(connected)
+        self.remove_btn.setEnabled(connected)
+
     def _retheme(self):
         c = ColorThemeManager.instance().colors
         self._scroll.setStyleSheet(f"background-color: {c.bg_primary}; border: none;")

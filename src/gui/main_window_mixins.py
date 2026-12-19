@@ -517,6 +517,13 @@ class DeviceBarMixin(_WindowBase):
         self.ios_home.update_status()
         # no device -> gate the whole iOS shell behind the connect placeholder
         self._update_device_gate()
+        # Re-enable Apply/Remove buttons now that the connection state is known.
+        # _update_device_gate calls set_busy which checks connected, but a race
+        # between the busy-flag reset and the device list update can leave the
+        # buttons disabled after a reboot; this explicit call fixes it.
+        apply_page = self.built_page("ios_apply")
+        if apply_page is not None:
+            apply_page.update_connection_state()
         self._maybe_show_mobile_promo()
         if self._device_reconnect_expected():
             target = getattr(self, '_reconnecting_udid', None)
@@ -1527,6 +1534,7 @@ class ApplyMixin(_WindowBase):
         self.ios_home._hide_timer.stop()
         self.ios_home.hide_process_status()
         self.ios_apply.set_busy(False)
+        self.ios_apply.update_connection_state()
         # set_busy(False) alone leaves the progress card showing its last
         # state (100% "Finishing this stage…" + the do-not-disconnect
         # warning); set_status("") is what hides it, same as the apply flow.
@@ -1628,6 +1636,7 @@ class ApplyMixin(_WindowBase):
             self.show_ios_page(6)
         self.ios_home.device_details.update_info()
         self.ios_apply.set_status("")
+        self.ios_apply.update_connection_state()
         # Show completion indicator on the iOS home page
         if success:
             pass
