@@ -447,29 +447,51 @@ SPECS = (
         "which may not render correctly on an iPhone screen. Some apps may crash. "
         "Restart after applying.",
     ),
-    # --- Resolution Override ---
+    # --- Display Resolution (IOMobileGraphicsFamily) ---
     _t(
-        TweakID.MGSpoofResolution,
+        TweakID.ResolutionWidth,
         Section.INTERNAL,
-        "MobileGestalt: Display Resolution",
-        FileLocation.mobileGestalt,
-        "9MZ5AdH43csAUajl/dU+IQ",
-        value=2796,
+        "Display Resolution: Width",
+        FileLocation.resolution,
+        "canvas_width",
+        value=1179,
         kind=Kind.NUMBER,
-        min_value=1136,
-        max_value=3840,
+        min_value=0,
+        max_value=2000,
         step=1,
         reset_value=0,
         min_version="26.1",
         experimental=True,
-        factory=lambda: MobileGestaltTweak("9MZ5AdH43csAUajl/dU+IQ", 2796),
-        description="Overrides ArtworkDeviceSubType which controls the display rendering resolution. "
-        "Common values: iPhone 15/16 default=2796, Display Zoom=2556, "
-        "iPhone 15/16 Pro Max=2868, iPhone SE 3=1334, iPad mini=5305. "
-        "A wrong value WILL bootloop your device.",
-        warning="DANGEROUS: Setting an incompatible resolution can bootloop the device, "
-        "requiring a full DFU restore which erases all data. Only use values known to "
-        "work with your display hardware. This overrides ArtworkDeviceSubType in "
-        "MobileGestalt CacheExtra. Restart after applying. Set to 0 and apply to remove.",
+        factory=lambda: ExperimentalBooleanPlistTweak(
+            FileLocation.resolution, "canvas_width", 1179, 0),
+        description="Sets the display canvas width via IOMobileGraphicsFamily managed preference. "
+        "Known values: iPhone 15/16=1179, iPhone 16 Pro=1206, iPhone 15/16 Pro Max=1290, "
+        "iPhone 16 Pro Max=1320. Enable BOTH width and height together.",
+        warning="DANGEROUS: A wrong resolution can bootloop the device, requiring DFU restore. "
+        "Only use known width/height pairs. ManagedPreferences override takes priority over "
+        "the system default. Set to 0 to remove. Restart after applying.",
+    ),
+    _t(
+        TweakID.ResolutionHeight,
+        Section.INTERNAL,
+        "Display Resolution: Height",
+        FileLocation.resolution,
+        "canvas_height",
+        value=2556,
+        kind=Kind.NUMBER,
+        min_value=0,
+        max_value=4000,
+        step=1,
+        reset_value=0,
+        min_version="26.1",
+        experimental=True,
+        factory=lambda: ExperimentalBooleanPlistTweak(
+            FileLocation.resolution, "canvas_height", 2556, 0),
+        description="Sets the display canvas height via IOMobileGraphicsFamily managed preference. "
+        "Known values: iPhone 15/16=2556, iPhone 16 Pro=2622, iPhone 15/16 Pro Max=2796, "
+        "iPhone 16 Pro Max=2868. Enable BOTH width and height together.",
+        warning="DANGEROUS: A wrong resolution can bootloop the device, requiring DFU restore. "
+        "Only use known width/height pairs. ManagedPreferences override takes priority over "
+        "the system default. Set to 0 to remove. Restart after applying.",
     ),
 )

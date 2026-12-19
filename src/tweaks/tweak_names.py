@@ -584,4 +584,7 @@ class TweakID(Enum):
     MGSpoofDeviceClass = auto()
     MGSpoofHardwareModel = auto()
     MGSpoofArtworkDevice = auto()
-    MGSpoofResolution = auto()
+
+    # Display resolution (IOMobileGraphicsFamily)
+    ResolutionWidth = auto()
+    ResolutionHeight = auto()

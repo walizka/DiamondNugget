@@ -31,6 +31,7 @@ class FileLocation(Enum):
     globalPreferencesHomeDomain = "/var/mobile/Library/Preferences/.GlobalPreferences.plist"
     appStore = "/var/Managed Preferences/mobile/com.apple.AppStore.plist"
     backboardd = "/var/Managed Preferences/mobile/com.apple.backboardd.plist"
+    resolution = "/var/Managed Preferences/mobile/com.apple.iokit.IOMobileGraphicsFamily.plist"
     coreMotion = "/var/Managed Preferences/mobile/com.apple.CoreMotion.plist"
     pasteboard = "/var/Managed Preferences/mobile/com.apple.Pasteboard.plist"
     notes = "/var/Managed Preferences/mobile/com.apple.mobilenotes.plist"
