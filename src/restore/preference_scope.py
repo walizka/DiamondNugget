@@ -10,6 +10,7 @@ _PREFERENCE_PARENTS = {
     'ManagedPreferencesDomain': ('', 'mobile', 'root'),
     'SystemPreferencesDomain': ('', 'FeatureFlags'),
     'DatabaseDomain': ('', 'com.apple.xpc.launchd'),
+    'SysSharedContainerDomain-systemgroup.com.apple.mobilegestaltcache': ('', 'Library', 'Library/Caches'),
 }
 
 
@@ -19,15 +20,21 @@ def is_preference_file(domain, path):
     return ((domain == 'HomeDomain' and path.startswith('Library/Preferences/') and path.endswith('.plist'))
             or (domain == 'ManagedPreferencesDomain' and path.endswith('.plist'))
             or (domain == 'SystemPreferencesDomain' and path == 'FeatureFlags/Global.plist')
-            or (domain == 'DatabaseDomain' and path == DAEMON_OVERRIDE_PATH))
+            or (domain == 'DatabaseDomain' and path == DAEMON_OVERRIDE_PATH)
+            or (domain == 'SysSharedContainerDomain-systemgroup.com.apple.mobilegestaltcache'
+                and path == 'Library/Caches/com.apple.MobileGestalt.plist'))
 
 
 def is_preference_parent(domain, path):
     return path in _PREFERENCE_PARENTS.get(domain, ())
 
 
+_MOBILEGESTALT_DOMAIN = 'SysSharedContainerDomain-systemgroup.com.apple.mobilegestaltcache'
+
+
 def is_preference_upload(tree):
-    for domain in ('HomeDomain', 'ManagedPreferencesDomain', 'SystemPreferencesDomain', 'DatabaseDomain'):
+    for domain in ('HomeDomain', 'ManagedPreferencesDomain', 'SystemPreferencesDomain',
+                   'DatabaseDomain', _MOBILEGESTALT_DOMAIN):
         prefix = domain + '/'
         if tree.startswith(prefix):
             return is_preference_file(domain, tree[len(prefix):])

@@ -2,7 +2,7 @@
 
 from .basic_plist_locations import FileLocation
 from .registry import Kind, Section, _t
-from .tweak_classes import ExperimentalBooleanPlistTweak, HandoffPreferenceTweak
+from .tweak_classes import ExperimentalBooleanPlistTweak, HandoffPreferenceTweak, MobileGestaltTweak
 from .tweak_classes import experimental_domain_boolean as _experimental_domain_boolean
 from .tweak_names import TweakID
 
@@ -290,7 +290,7 @@ SPECS = (
         max_value=3,
         step=1,
         reset_value=0,
-        min_version="27.0",
+        min_version="26.1",
         iphone_only=True,
         experimental=True,
         factory=lambda: ExperimentalBooleanPlistTweak(
@@ -309,7 +309,7 @@ SPECS = (
         FileLocation.springboard,
         "SBForceAllPhoneAppsToBeResizableOnResizableDisplays",
         value=True,
-        min_version="27.0",
+        min_version="26.1",
         iphone_only=True,
         experimental=True,
         factory=lambda: ExperimentalBooleanPlistTweak(
@@ -328,7 +328,7 @@ SPECS = (
         FileLocation.springboard,
         "SBForceMedusaAdoption",
         value=True,
-        min_version="27.0",
+        min_version="26.1",
         iphone_only=True,
         experimental=True,
         factory=lambda: ExperimentalBooleanPlistTweak(
@@ -345,7 +345,7 @@ SPECS = (
         FileLocation.springboard,
         "ChamoisWindowingUI",
         value=True,
-        min_version="27.0",
+        min_version="26.1",
         iphone_only=True,
         experimental=True,
         factory=lambda: ExperimentalBooleanPlistTweak(
@@ -362,7 +362,7 @@ SPECS = (
         FileLocation.springboard,
         "ChamoisWindowDragInteraction",
         value=True,
-        min_version="27.0",
+        min_version="26.1",
         iphone_only=True,
         experimental=True,
         factory=lambda: ExperimentalBooleanPlistTweak(
@@ -371,6 +371,80 @@ SPECS = (
         "Part of the Duo foldable display experience.",
         warning="Designed for touch interaction on iPhone Duo's larger inner display. "
         "On a regular iPhone, dragging gestures may conflict with normal navigation. "
+        "Restart after applying.",
+    ),
+    # --- MobileGestalt Device Identity Overrides ---
+    # Modify the MobileGestalt cache to change how iOS identifies the device.
+    # These keys live inside CacheExtra in the MobileGestalt plist.
+    _t(
+        TweakID.MGSpoofProductType,
+        Section.INTERNAL,
+        "MobileGestalt: Product Type",
+        FileLocation.mobileGestalt,
+        "h9jDsbgj7xIVeIQ8S3/X3Q",
+        value="iPhone19,4",
+        kind=Kind.TEXT,
+        min_version="26.1",
+        iphone_only=True,
+        experimental=True,
+        factory=lambda: MobileGestaltTweak("h9jDsbgj7xIVeIQ8S3/X3Q", "iPhone19,4"),
+        description="Overrides the device's ProductType identifier in MobileGestalt. "
+        "Default iPhone19,4 (iPhone Duo). Enter any valid Apple product identifier.",
+        warning="Changing ProductType makes iOS report a different device model. "
+        "This can break hardware-specific features, carrier settings, and OTA updates. "
+        "Requires a full backup that includes the MobileGestalt cache. "
+        "Restart after applying. Enter your real ProductType and apply to revert.",
+    ),
+    _t(
+        TweakID.MGSpoofHardwareModel,
+        Section.INTERNAL,
+        "MobileGestalt: Hardware Model",
+        FileLocation.mobileGestalt,
+        "WOyMoMSV1FqFTMnfXQjVLw",
+        value="V68AP",
+        kind=Kind.TEXT,
+        min_version="26.1",
+        iphone_only=True,
+        experimental=True,
+        factory=lambda: MobileGestaltTweak("WOyMoMSV1FqFTMnfXQjVLw", "V68AP"),
+        description="Overrides the HardwareModel (board identifier) in MobileGestalt. "
+        "Default V68AP (iPhone Duo). Enter any valid board ID.",
+        warning="HardwareModel affects firmware selection and baseband pairing. "
+        "An incorrect value may prevent OTA updates or cause boot loops after restore. "
+        "Restart after applying.",
+    ),
+    _t(
+        TweakID.MGSpoofArtworkDevice,
+        Section.INTERNAL,
+        "MobileGestalt: Device Description",
+        FileLocation.mobileGestalt,
+        "h8NtiPraTEmdd6iGRfSEBg",
+        value="iPhone Duo",
+        kind=Kind.TEXT,
+        min_version="26.1",
+        iphone_only=True,
+        experimental=True,
+        factory=lambda: MobileGestaltTweak("h8NtiPraTEmdd6iGRfSEBg", "iPhone Duo"),
+        description="Overrides ArtworkDeviceProductDescription — the human-readable device name "
+        "shown in Settings > General > About. Default 'iPhone Duo'.",
+        warning="Cosmetic change only. Does not affect device behavior. "
+        "Restart after applying.",
+    ),
+    _t(
+        TweakID.MGSpoofDeviceClass,
+        Section.INTERNAL,
+        "MobileGestalt: Device Class",
+        FileLocation.mobileGestalt,
+        "LBJfwOEzExRxzlAnSuI7eg",
+        value="iPhone",
+        kind=Kind.TEXT,
+        min_version="26.1",
+        experimental=True,
+        factory=lambda: MobileGestaltTweak("LBJfwOEzExRxzlAnSuI7eg", "iPhone"),
+        description="Overrides DeviceClass (iPhone, iPad, iPod). "
+        "Set to 'iPad' for TrollPad-style iPadOS UI on iPhone.",
+        warning="Changing DeviceClass to iPad triggers iPadOS multitasking, dock, and layout "
+        "which may not render correctly on an iPhone screen. Some apps may crash. "
         "Restart after applying.",
     ),
 )

@@ -394,3 +394,25 @@ class HandoffPreferenceTweak(TriStateBooleanPlistTweak):
         if self.enabled:
             other_tweaks[self.file_location]['ActivityReceivingAllowed'] = self.value
         return other_tweaks
+
+
+class MobileGestaltTweak(BasicPlistTweak):
+    """Write a key inside MobileGestalt's CacheExtra dictionary."""
+
+    def __init__(self, gestalt_key, value, on_value=None, off_value=None):
+        super().__init__(FileLocation.mobileGestalt, gestalt_key, value=value)
+        self.on_value = on_value
+        self.off_value = off_value
+
+    def set_enabled(self, value: bool):
+        value = bool(value)
+        if self.enabled != value and self.on_value is not None:
+            self.value = self.on_value if value else self.off_value
+        super().set_enabled(value)
+
+    def apply_tweak(self, other_tweaks: dict) -> dict:
+        if not self.enabled:
+            return other_tweaks
+        cache = other_tweaks.setdefault(self.file_location, {}).setdefault("CacheExtra", {})
+        cache[self.key] = self.value
+        return other_tweaks

@@ -88,6 +88,9 @@ class FileLocation(Enum):
     duetExpertdPreferencesHomeDomain = "/var/mobile/Library/Preferences/com.apple.duetexpertd.plist"
     coreduetdPreferencesHomeDomain = "/var/mobile/Library/Preferences/com.apple.coreduetd.plist"
 
+    # MobileGestalt cache – device identity and capability overrides
+    mobileGestalt = "/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist"
+
     # Accessibility
     # Managed so the single key is merged on top of the user's own AX prefs
     # instead of replacing com.apple.Accessibility wholesale.

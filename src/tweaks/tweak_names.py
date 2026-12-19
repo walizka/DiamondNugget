@@ -578,3 +578,9 @@ class TweakID(Enum):
     DuoSpoofMedusa = auto()
     DuoSpoofWindowingUI = auto()
     DuoSpoofWindowDrag = auto()
+
+    # MobileGestalt device identity overrides
+    MGSpoofProductType = auto()
+    MGSpoofDeviceClass = auto()
+    MGSpoofHardwareModel = auto()
+    MGSpoofArtworkDevice = auto()
