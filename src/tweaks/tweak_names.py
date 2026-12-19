@@ -571,3 +571,10 @@ class TweakID(Enum):
     SystemLockScreenMessaging = auto()
     HandoffAdvertisingCandidate = auto()
     SplitHWRKeyboardEnabled = auto()
+
+    # Duo Model Spoof – emulate iPhone Duo (iPhone19,4) UI on regular iPhones
+    DuoSpoofScreenType = auto()
+    DuoSpoofResizableApps = auto()
+    DuoSpoofMedusa = auto()
+    DuoSpoofWindowingUI = auto()
+    DuoSpoofWindowDrag = auto()

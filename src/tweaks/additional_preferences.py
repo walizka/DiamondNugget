@@ -2,7 +2,7 @@
 
 from .basic_plist_locations import FileLocation
 from .registry import Kind, Section, _t
-from .tweak_classes import HandoffPreferenceTweak
+from .tweak_classes import ExperimentalBooleanPlistTweak, HandoffPreferenceTweak
 from .tweak_classes import experimental_domain_boolean as _experimental_domain_boolean
 from .tweak_names import TweakID
 
@@ -273,5 +273,104 @@ SPECS = (
             "Requires iOS 27 current-baseline merging. No authentication bypass. "
             "Not Used omits future writes; it does not undo an earlier override.",
         ),
+    ),
+    # --- iPhone Duo Model Spoof ---
+    # Emulates iPhone Duo (iPhone19,4) foldable UI on regular iPhones.
+    # Inspired by TrollPad (Misaka26) which spoofs iPhone → iPad; this
+    # spoofs iPhone → iPhone Duo to get the foldable-display UI.
+    _t(
+        TweakID.DuoSpoofScreenType,
+        Section.SPRINGBOARD,
+        "Duo Spoof: Foldable Home Screen",
+        FileLocation.springboard,
+        "SBHomeScreenScreenTypeOverride",
+        value=2,
+        kind=Kind.NUMBER,
+        min_value=0,
+        max_value=3,
+        step=1,
+        reset_value=0,
+        min_version="27.0",
+        iphone_only=True,
+        experimental=True,
+        factory=lambda: ExperimentalBooleanPlistTweak(
+            FileLocation.springboard, "SBHomeScreenScreenTypeOverride", 2, 0),
+        description="Overrides the home screen type to the foldable layout used by iPhone Duo. "
+        "Value 2 selects the Duo inner-display layout. Enter 0 to remove.",
+        warning="Traced from iPhone Duo (iPhone19,4) SpringBoard on iOS 27.0. "
+        "On a non-Duo iPhone the screen shape does not match, so icons and widgets may clip or overlap. "
+        "Physical-device restore acceptance and visible effect are unverified. "
+        "Restart after applying. Enter 0 and apply to remove the override.",
+    ),
+    _t(
+        TweakID.DuoSpoofResizableApps,
+        Section.SPRINGBOARD,
+        "Duo Spoof: Resize All Apps",
+        FileLocation.springboard,
+        "SBForceAllPhoneAppsToBeResizableOnResizableDisplays",
+        value=True,
+        min_version="27.0",
+        iphone_only=True,
+        experimental=True,
+        factory=lambda: ExperimentalBooleanPlistTweak(
+            FileLocation.springboard,
+            "SBForceAllPhoneAppsToBeResizableOnResizableDisplays", True, False),
+        description="Forces all iPhone apps to support resizing, normally available only on "
+        "iPad and iPhone Duo's foldable display.",
+        warning="This is the same key as the iPad-only 'Resize iPhone Apps on Other Displays' "
+        "tweak but applied to a regular iPhone. Apps may render incorrectly at non-native sizes. "
+        "Restart after applying.",
+    ),
+    _t(
+        TweakID.DuoSpoofMedusa,
+        Section.SPRINGBOARD,
+        "Duo Spoof: Multitasking",
+        FileLocation.springboard,
+        "SBForceMedusaAdoption",
+        value=True,
+        min_version="27.0",
+        iphone_only=True,
+        experimental=True,
+        factory=lambda: ExperimentalBooleanPlistTweak(
+            FileLocation.springboard, "SBForceMedusaAdoption", True, False),
+        description="Forces iPad-style multitasking (Medusa) adoption. "
+        "On iPhone Duo this enables the split-screen app pairs on the inner display.",
+        warning="Medusa is iPadOS's internal multitasking system. Forcing it on a regular iPhone "
+        "may cause layout issues or SpringBoard crashes. Restart after applying.",
+    ),
+    _t(
+        TweakID.DuoSpoofWindowingUI,
+        Section.SPRINGBOARD,
+        "Duo Spoof: Windowing UI",
+        FileLocation.springboard,
+        "ChamoisWindowingUI",
+        value=True,
+        min_version="27.0",
+        iphone_only=True,
+        experimental=True,
+        factory=lambda: ExperimentalBooleanPlistTweak(
+            FileLocation.springboard, "ChamoisWindowingUI", True, False),
+        description="Enables Stage Manager windowing UI elements. "
+        "On iPhone Duo this provides window chrome for the foldable inner display.",
+        warning="Chamois (Stage Manager) UI is designed for large displays. "
+        "On a regular iPhone screen, windows may be unusable. Restart after applying.",
+    ),
+    _t(
+        TweakID.DuoSpoofWindowDrag,
+        Section.SPRINGBOARD,
+        "Duo Spoof: Window Drag",
+        FileLocation.springboard,
+        "ChamoisWindowDragInteraction",
+        value=True,
+        min_version="27.0",
+        iphone_only=True,
+        experimental=True,
+        factory=lambda: ExperimentalBooleanPlistTweak(
+            FileLocation.springboard, "ChamoisWindowDragInteraction", True, False),
+        description="Enables window drag interaction for moving app windows. "
+        "Part of the Duo foldable display experience.",
+        warning="Designed for touch interaction on iPhone Duo's larger inner display. "
+        "On a regular iPhone, dragging gestures may conflict with normal navigation. "
+        "Restart after applying.",
     ),
 )
