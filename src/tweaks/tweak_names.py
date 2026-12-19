@@ -584,3 +584,4 @@ class TweakID(Enum):
     MGSpoofDeviceClass = auto()
     MGSpoofHardwareModel = auto()
     MGSpoofArtworkDevice = auto()
+    MGSpoofResolution = auto()

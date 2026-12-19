@@ -447,4 +447,29 @@ SPECS = (
         "which may not render correctly on an iPhone screen. Some apps may crash. "
         "Restart after applying.",
     ),
+    # --- Resolution Override ---
+    _t(
+        TweakID.MGSpoofResolution,
+        Section.INTERNAL,
+        "MobileGestalt: Display Resolution",
+        FileLocation.mobileGestalt,
+        "9MZ5AdH43csAUajl/dU+IQ",
+        value=2796,
+        kind=Kind.NUMBER,
+        min_value=1136,
+        max_value=3840,
+        step=1,
+        reset_value=0,
+        min_version="26.1",
+        experimental=True,
+        factory=lambda: MobileGestaltTweak("9MZ5AdH43csAUajl/dU+IQ", 2796),
+        description="Overrides ArtworkDeviceSubType which controls the display rendering resolution. "
+        "Common values: iPhone 15/16 default=2796, Display Zoom=2556, "
+        "iPhone 15/16 Pro Max=2868, iPhone SE 3=1334, iPad mini=5305. "
+        "A wrong value WILL bootloop your device.",
+        warning="DANGEROUS: Setting an incompatible resolution can bootloop the device, "
+        "requiring a full DFU restore which erases all data. Only use values known to "
+        "work with your display hardware. This overrides ArtworkDeviceSubType in "
+        "MobileGestalt CacheExtra. Restart after applying. Set to 0 and apply to remove.",
+    ),
 )
